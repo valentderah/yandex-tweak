@@ -24,6 +24,18 @@ export const clearBlocks = ({blocks = []}) => {
 };
 
 /**
+ * Hides elements matching selectors with a stylesheet, including ones added later
+ * @param {Object} options
+ * @param {string[]} options.selectors
+ */
+export const hideWithStyle = ({selectors}) => {
+    const style = document.createElement("style");
+    style.textContent = `${selectors.join(",\n")} { display: none !important; }`;
+    (document.head || document.documentElement).append(style);
+    return style;
+};
+
+/**
  * Retries a cleaning function multiple times
  * @param {Object} options
  * @param {Function} options.func Cleaning function

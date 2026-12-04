@@ -5,6 +5,7 @@ export const initRemoveAdsInMail = () => {
         content: "#js-layout-inner",
         rightBanner: 'div[data-testid*="page-layout_right-column_container"]',
         searchBanner: '[id*="js-mail-layout-content-header"]>:not([data-react-focus-root="toolbar"]):not(:first-child)',
+        headerBanner: '[data-testid="content-header_container"]>[class$="-portal"]',
     };
 
     const getMailBlocks = () => {
@@ -14,6 +15,8 @@ export const initRemoveAdsInMail = () => {
         if (searchBanner.length) {
             blocks.push(...searchBanner);
         }
+
+        blocks.push(...document.querySelectorAll(selectors.headerBanner));
 
         let content = document.querySelector(selectors.content);
 
